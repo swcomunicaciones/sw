@@ -1,126 +1,1031 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Encontraste el mejor Soporte Técnico de Grandstream</title>
-    <style>
-        /* ESTILOS CSS */
-        
-        /* Configuración general del cuerpo */
-        body {
-            background-color: #b2ebf2; /* Color Celeste */
-            color: #00008b; /* Azul Oscuro */
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            line-height: 1.6;
-        }
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SW Comunicaciones | Seguridad & Telecomunicaciones</title>
+  <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --navy: #0a1628;
+      --blue: #0d3b6e;
+      --mid: #1565c0;
+      --sky: #1e88e5;
+      --cyan: #00b4d8;
+      --light: #90e0ef;
+      --white: #f0f8ff;
+      --gray: #8fa8c8;
+      --card-bg: rgba(13, 59, 110, 0.35);
+      --glass: rgba(255,255,255,0.05);
+    }
 
-        /* Encabezado */
-        header {
-            text-align: center;
-            background-color: #e0f7fa;
-            padding: 20px;
-            border-bottom: 3px solid #00008b;
-        }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
 
-        header img {
-            max-width: 300px; /* Ajusta el tamaño de la imagen */
-            height: auto;
-        }
+    html { scroll-behavior: smooth; }
 
-        /* Contenedor principal para centrar el contenido */
-        .container {
-            width: 80%;
-            margin: auto;
-            padding: 20px;
-        }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--navy);
+      color: var(--white);
+      overflow-x: hidden;
+    }
 
-        /* Secciones */
-        section {
-            background-color: rgba(255, 255, 255, 0.3); /* Fondo blanco semitransparente para leer mejor */
-            margin-bottom: 20px;
-            padding: 20px;
-            border-radius: 8px;
-            border: 1px solid #00008b;
-        }
+    /* ─── BACKGROUND ─── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 80% 50% at 20% 10%, rgba(21,101,192,0.25) 0%, transparent 60%),
+        radial-gradient(ellipse 60% 40% at 80% 80%, rgba(0,180,216,0.15) 0%, transparent 60%),
+        radial-gradient(ellipse 40% 60% at 50% 50%, rgba(10,22,40,0.8) 0%, transparent 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
 
-        h2 {
-            text-decoration: underline;
-        }
+    /* ─── NAV ─── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 5%;
+      height: 70px;
+      background: rgba(10,22,40,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid rgba(0,180,216,0.2);
+    }
 
-        /* Botón de contacto */
-        button {
-            background-color: #00008b;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            cursor: pointer;
-            font-size: 16px;
-            border-radius: 5px;
-        }
+    .nav-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 2px;
+    }
 
-        button:hover {
-            background-color: #0000cd; /* Un azul un poco más claro al pasar el mouse */
-        }
+    .nav-logo span { color: var(--cyan); }
 
-        /* Pie de página */
-        footer {
-            text-align: center;
-            padding: 15px;
-            background-color: #00008b;
-            color: white; /* Texto blanco para contraste en el footer */
-            margin-top: 20px;
-        }
-    </style>
+    .nav-links {
+      display: flex;
+      gap: 32px;
+      list-style: none;
+    }
+
+    .nav-links a {
+      color: var(--gray);
+      text-decoration: none;
+      font-size: 13px;
+      font-weight: 500;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      transition: color 0.3s;
+    }
+
+    .nav-links a:hover { color: var(--cyan); }
+
+    .nav-cta {
+      background: var(--cyan);
+      color: var(--navy) !important;
+      padding: 8px 20px;
+      border-radius: 4px;
+      font-weight: 600 !important;
+    }
+
+    /* ─── HERO ─── */
+    .hero {
+      position: relative;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 0 5%;
+      z-index: 1;
+    }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(0,180,216,0.06) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(0,180,216,0.06) 1px, transparent 1px);
+      background-size: 60px 60px;
+      mask-image: radial-gradient(ellipse 80% 80% at 50% 50%, black 30%, transparent 100%);
+    }
+
+    .hero-content {
+      max-width: 700px;
+      animation: fadeUp 1s ease both;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      font-size: 12px;
+      font-weight: 500;
+      color: var(--cyan);
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
+    }
+
+    .hero-badge::before {
+      content: '';
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--cyan);
+      animation: pulse 2s infinite;
+    }
+
+    h1 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(42px, 6vw, 76px);
+      font-weight: 700;
+      line-height: 1.05;
+      margin-bottom: 24px;
+      letter-spacing: -1px;
+    }
+
+    h1 .accent { color: var(--cyan); }
+
+    .hero-sub {
+      font-size: 17px;
+      color: var(--gray);
+      line-height: 1.7;
+      max-width: 520px;
+      margin-bottom: 40px;
+      font-weight: 300;
+    }
+
+    .hero-btns {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary {
+      background: var(--cyan);
+      color: var(--navy);
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary:hover {
+      background: var(--light);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 30px rgba(0,180,216,0.3);
+    }
+
+    .btn-outline {
+      border: 1px solid rgba(0,180,216,0.4);
+      color: var(--cyan);
+      padding: 14px 32px;
+      border-radius: 6px;
+      font-weight: 500;
+      font-size: 14px;
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+    }
+
+    .btn-outline:hover {
+      background: rgba(0,180,216,0.1);
+      border-color: var(--cyan);
+    }
+
+    .hero-visual {
+      position: absolute;
+      right: 5%;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 420px;
+      height: 420px;
+      display: none;
+    }
+
+    /* ─── BRANDS ─── */
+    .brands {
+      position: relative;
+      z-index: 1;
+      padding: 40px 5%;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      border-bottom: 1px solid rgba(255,255,255,0.05);
+    }
+
+    .brands-label {
+      text-align: center;
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      margin-bottom: 28px;
+    }
+
+    .brands-row {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 60px;
+      flex-wrap: wrap;
+    }
+
+    .brand-item {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 20px;
+      font-weight: 700;
+      color: rgba(144,224,239,0.4);
+      letter-spacing: 2px;
+      transition: color 0.3s;
+    }
+
+    .brand-item:hover { color: var(--cyan); }
+
+    /* ─── SECTIONS ─── */
+    section {
+      position: relative;
+      z-index: 1;
+      padding: 100px 5%;
+    }
+
+    .section-label {
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      font-weight: 500;
+    }
+
+    h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: clamp(32px, 4vw, 52px);
+      font-weight: 700;
+      line-height: 1.1;
+      margin-bottom: 16px;
+    }
+
+    .section-desc {
+      color: var(--gray);
+      font-size: 16px;
+      line-height: 1.7;
+      max-width: 560px;
+      margin-bottom: 60px;
+      font-weight: 300;
+    }
+
+    /* ─── SERVICES ─── */
+    #servicios { background: rgba(13,59,110,0.1); }
+
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+    }
+
+    .service-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,180,216,0.15);
+      border-radius: 12px;
+      padding: 36px 32px;
+      transition: all 0.3s;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .service-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+      opacity: 0;
+      transition: opacity 0.3s;
+    }
+
+    .service-card:hover {
+      border-color: rgba(0,180,216,0.4);
+      transform: translateY(-4px);
+      box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    }
+
+    .service-card:hover::before { opacity: 1; }
+
+    .service-icon {
+      font-size: 36px;
+      margin-bottom: 20px;
+      display: block;
+    }
+
+    .service-card h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--white);
+    }
+
+    .service-card p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.7;
+      font-weight: 300;
+    }
+
+    .service-tag {
+      display: inline-block;
+      margin-top: 16px;
+      padding: 4px 12px;
+      background: rgba(0,180,216,0.1);
+      border: 1px solid rgba(0,180,216,0.2);
+      border-radius: 20px;
+      font-size: 11px;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 32px;
+    }
+
+    .product-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(255,255,255,0.08);
+      border-radius: 16px;
+      overflow: hidden;
+      transition: all 0.3s;
+    }
+
+    .product-card:hover {
+      border-color: rgba(0,180,216,0.3);
+      transform: translateY(-6px);
+      box-shadow: 0 24px 48px rgba(0,0,0,0.4);
+    }
+
+    .product-header {
+      padding: 32px;
+      background: linear-gradient(135deg, rgba(21,101,192,0.4), rgba(0,180,216,0.1));
+      display: flex;
+      align-items: center;
+      gap: 20px;
+      border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+
+    .product-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--cyan);
+      letter-spacing: 1px;
+    }
+
+    .product-category {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+    }
+
+    .product-body {
+      padding: 28px 32px;
+    }
+
+    .product-body p {
+      color: var(--gray);
+      font-size: 14px;
+      line-height: 1.7;
+      margin-bottom: 20px;
+      font-weight: 300;
+    }
+
+    .product-features {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .product-features li {
+      font-size: 13px;
+      color: var(--gray);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .product-features li::before {
+      content: '▸';
+      color: var(--cyan);
+      font-size: 10px;
+    }
+
+    /* ─── WHY US ─── */
+    #nosotros { background: rgba(0,180,216,0.03); }
+
+    .why-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      align-items: center;
+    }
+
+    .why-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .stat-card {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,180,216,0.15);
+      border-radius: 12px;
+      padding: 28px 24px;
+      text-align: center;
+    }
+
+    .stat-number {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 48px;
+      font-weight: 700;
+      color: var(--cyan);
+      line-height: 1;
+      margin-bottom: 8px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .why-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 32px;
+    }
+
+    .why-item {
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+    }
+
+    .why-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--cyan);
+      margin-top: 6px;
+      flex-shrink: 0;
+    }
+
+    .why-item-text h4 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .why-item-text p {
+      font-size: 14px;
+      color: var(--gray);
+      font-weight: 300;
+      line-height: 1.6;
+    }
+
+    /* ─── CONTACT ─── */
+    #contacto {
+      background: linear-gradient(135deg, rgba(13,59,110,0.3), rgba(0,180,216,0.05));
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.2fr;
+      gap: 80px;
+      align-items: start;
+    }
+
+    .contact-info h2 { margin-bottom: 20px; }
+
+    .contact-channels {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-top: 40px;
+    }
+
+    .channel {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 20px 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(0,180,216,0.15);
+      border-radius: 10px;
+      text-decoration: none;
+      color: var(--white);
+      transition: all 0.3s;
+    }
+
+    .channel:hover {
+      border-color: var(--cyan);
+      transform: translateX(4px);
+    }
+
+    .channel-icon { font-size: 24px; }
+
+    .channel-label {
+      font-size: 11px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+    }
+
+    .channel-value {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--cyan);
+    }
+
+    /* ─── FORM ─── */
+    .contact-form {
+      background: var(--card-bg);
+      border: 1px solid rgba(0,180,216,0.15);
+      border-radius: 16px;
+      padding: 40px;
+    }
+
+    .contact-form h3 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 24px;
+      font-weight: 700;
+      margin-bottom: 28px;
+      color: var(--white);
+    }
+
+    .form-group {
+      margin-bottom: 20px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      color: var(--gray);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .form-group input,
+    .form-group textarea,
+    .form-group select {
+      width: 100%;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 8px;
+      padding: 12px 16px;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      font-size: 14px;
+      transition: border-color 0.3s;
+      outline: none;
+    }
+
+    .form-group input:focus,
+    .form-group textarea:focus,
+    .form-group select:focus {
+      border-color: var(--cyan);
+    }
+
+    .form-group textarea { resize: vertical; min-height: 100px; }
+
+    .form-group select option { background: var(--navy); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .btn-submit {
+      width: 100%;
+      background: var(--cyan);
+      color: var(--navy);
+      border: none;
+      padding: 14px;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 14px;
+      cursor: pointer;
+      letter-spacing: 0.5px;
+      transition: all 0.3s;
+      margin-top: 8px;
+    }
+
+    .btn-submit:hover {
+      background: var(--light);
+      transform: translateY(-1px);
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      position: relative;
+      z-index: 1;
+      padding: 40px 5%;
+      border-top: 1px solid rgba(255,255,255,0.06);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+
+    .footer-logo {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      letter-spacing: 2px;
+    }
+
+    .footer-logo span { color: var(--cyan); }
+
+    footer p {
+      font-size: 13px;
+      color: var(--gray);
+    }
+
+    /* ─── WHATSAPP FLOAT ─── */
+    .whatsapp-float {
+      position: fixed;
+      bottom: 32px;
+      right: 32px;
+      z-index: 999;
+      width: 56px;
+      height: 56px;
+      background: #25d366;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 20px rgba(37,211,102,0.4);
+      transition: all 0.3s;
+      font-size: 26px;
+    }
+
+    .whatsapp-float:hover {
+      transform: scale(1.1);
+      box-shadow: 0 8px 30px rgba(37,211,102,0.5);
+    }
+
+    /* ─── ANIMATIONS ─── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.3; }
+    }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+
+      .why-grid,
+      .contact-grid { grid-template-columns: 1fr; gap: 40px; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .hero-content { max-width: 100%; }
+
+      footer { justify-content: center; text-align: center; }
+    }
+  </style>
 </head>
 <body>
 
-    <header>
-        <img src="grandstream_logo.png" alt="Logo Grandstream" onerror="this.style.display='none'; alert('No se pudo cargar la imagen. Verificá la ruta.');">
-        <h1>Bienvenido a SOPORTE GRANDSTREAM</h1>
-    </header>
+  <!-- NAV -->
+  <nav>
+    <div class="nav-logo">SW<span>.</span>COMUNICACIONES</div>
+    <ul class="nav-links">
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#productos">Productos</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto" class="nav-cta">Contacto</a></li>
+    </ul>
+  </nav>
 
-    <div class="container">
-        <section id="acerca">
-            <h2>Acerca de Nosotros</h2>
-            <p>Somos una empresa dedicada a brindar solo soporte técnico para CENTRALES TELEFONICAS VOIP DE GRANDSTREAM. Nuestro compromiso es trabajar con calidad y eficiencia.</p>
-        </section>
-
-        <section id="actividades">
-            <h2>Actividades</h2>
-            <ul>
-                <li>Departamento de Venta y Pos Venta.</li>
-                <li>Consultoría en telecomunicaciones.</li>
-                <li>Soporte técnico especializado.</li>
-                <li>Implementación de sistemas VoIP.</li>
-            </ul>
-        </section>
-
-        <section id="contacto">
-            <h2>Contacto</h2>
-            <p>Envíanos un mensaje directo a nuestro correo:</p>
-            
-            <form action="https://formspree.io/f/mdkqzyaq" method="POST">
-                
-                <label>Tu Nombre:</label>
-                <input type="text" name="nombre" placeholder="Juan Pérez" required>
-
-                <label>Tu Correo (para responderte):</label>
-                <input type="email" name="email" placeholder="juan@ejemplo.com" required>
-
-                <label>Mensaje:</label>
-                <textarea name="mensaje" rows="4" placeholder="Escribe tu consulta aquí..." required></textarea>
-
-                <button type="submit">Enviar Correo</button>
-            </form>
-        </section>
+  <!-- HERO -->
+  <section class="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <div class="hero-badge">Seguridad & Telecomunicaciones</div>
+      <h1>Protegemos lo que<br>más <span class="accent">importa.</span></h1>
+      <p class="hero-sub">Instalación y soporte técnico especializado en sistemas de seguridad, videovigilancia y telefonía IP. Trabajamos con las marcas líderes del mercado.</p>
+      <div class="hero-btns">
+        <a href="#contacto" class="btn-primary">Solicitar Presupuesto →</a>
+        <a href="#servicios" class="btn-outline">Ver Servicios</a>
+      </div>
     </div>
+  </section>
 
-    <footer>
-        <p>&copy; 2024 - Todos los derechos reservados.</p>
-    </footer>
+  <!-- BRANDS -->
+  <div class="brands">
+    <p class="brands-label">Marcas con las que trabajamos</p>
+    <div class="brands-row">
+      <div class="brand-item">GRANDSTREAM</div>
+      <div class="brand-item">DAHUA</div>
+      <div class="brand-item">HIKVISION</div>
+      <div class="brand-item">DSC</div>
+    </div>
+  </div>
+
+  <!-- SERVICES -->
+  <section id="servicios">
+    <p class="section-label">Lo que hacemos</p>
+    <h2>Nuestros Servicios</h2>
+    <p class="section-desc">Soluciones integrales de seguridad y comunicaciones para hogares y empresas, con instalación profesional y soporte continuo.</p>
+    <div class="services-grid">
+      <div class="service-card">
+        <span class="service-icon">📡</span>
+        <h3>Telefonía VoIP</h3>
+        <p>Implementación y soporte de centrales telefónicas Grandstream. Reducí costos y mejorá la comunicación de tu empresa con tecnología IP de última generación.</p>
+        <span class="service-tag">GRANDSTREAM</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">📷</span>
+        <h3>Cámaras de Seguridad</h3>
+        <p>Instalación de sistemas CCTV con cámaras Dahua e Hikvision. Monitoreo en tiempo real, grabación HD y acceso remoto desde tu celular.</p>
+        <span class="service-tag">DAHUA · HIKVISION</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🔐</span>
+        <h3>Alarmas DSC</h3>
+        <p>Instalación de paneles de alarma DSC para hogares y comercios. Detección de intrusos, sensores de movimiento y monitoreo 24/7.</p>
+        <span class="service-tag">DSC</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🛠️</span>
+        <h3>Soporte Técnico</h3>
+        <p>Mantenimiento preventivo y correctivo de todos los sistemas instalados. Respuesta rápida y soluciones duraderas para mantener tu seguridad activa.</p>
+        <span class="service-tag">SOPORTE 24/7</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">🏢</span>
+        <h3>Consultoría</h3>
+        <p>Asesoramiento personalizado para diseñar el sistema de seguridad ideal para tu hogar o empresa, según tus necesidades y presupuesto.</p>
+        <span class="service-tag">ASESORAMIENTO</span>
+      </div>
+      <div class="service-card">
+        <span class="service-icon">⚙️</span>
+        <h3>Implementación VoIP</h3>
+        <p>Migración de sistemas telefónicos analógicos a VoIP. Configuración de troncales SIP, extensiones y funcionalidades avanzadas.</p>
+        <span class="service-tag">IMPLEMENTACIÓN</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- PRODUCTS -->
+  <section id="productos">
+    <p class="section-label">Marcas y Productos</p>
+    <h2>Tecnología de Primera</h2>
+    <p class="section-desc">Trabajamos exclusivamente con marcas líderes del mercado, garantizando calidad, durabilidad y soporte técnico permanente.</p>
+    <div class="products-grid">
+      <div class="product-card">
+        <div class="product-header">
+          <div>
+            <div class="product-logo">GRANDSTREAM</div>
+            <div class="product-category">Telefonía VoIP · IP PBX</div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p>Centrales telefónicas IP, teléfonos VoIP y videoporteros para empresas de todos los tamaños.</p>
+          <ul class="product-features">
+            <li>Centrales UCM Series IP PBX</li>
+            <li>Teléfonos GXP / GRP Series</li>
+            <li>Videoporteros GDS Series</li>
+            <li>Adaptadores ATA Series</li>
+            <li>Conferencias GVC Series</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-header">
+          <div>
+            <div class="product-logo">DAHUA</div>
+            <div class="product-category">Videovigilancia · CCTV</div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p>Sistemas de videovigilancia profesionales con tecnología IA para detección inteligente de eventos.</p>
+          <ul class="product-features">
+            <li>Cámaras IP Full HD / 4K</li>
+            <li>Grabadores NVR / DVR</li>
+            <li>Cámaras con IA integrada</li>
+            <li>Visión nocturna a color</li>
+            <li>Acceso remoto móvil</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-header">
+          <div>
+            <div class="product-logo">HIKVISION</div>
+            <div class="product-category">Videovigilancia · Acceso</div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p>Líder mundial en videovigilancia. Cámaras y sistemas de acceso con la mejor tecnología del mercado.</p>
+          <ul class="product-features">
+            <li>Cámaras AcuSense Series</li>
+            <li>Grabadores ColorVu</li>
+            <li>Control de acceso biométrico</li>
+            <li>Videoanalytics con IA</li>
+            <li>Plataforma Hik-Connect</li>
+          </ul>
+        </div>
+      </div>
+      <div class="product-card">
+        <div class="product-header">
+          <div>
+            <div class="product-logo">DSC</div>
+            <div class="product-category">Alarmas · Intrusión</div>
+          </div>
+        </div>
+        <div class="product-body">
+          <p>Sistemas de alarma de intrusión para hogares y comercios, con monitoreo remoto y notificaciones instantáneas.</p>
+          <ul class="product-features">
+            <li>Paneles PowerSeries Neo</li>
+            <li>Sensores de movimiento PIR</li>
+            <li>Teclados LCD / Touch</li>
+            <li>Comunicadores IP / Celular</li>
+            <li>Integración con app móvil</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHY US -->
+  <section id="nosotros">
+    <div class="why-grid">
+      <div>
+        <p class="section-label">Por qué elegirnos</p>
+        <h2>Experiencia que<br>genera confianza.</h2>
+        <p class="section-desc">Somos técnicos especializados con años de experiencia en instalación y mantenimiento de sistemas de seguridad y telecomunicaciones.</p>
+        <ul class="why-list">
+          <li class="why-item">
+            <div class="why-dot"></div>
+            <div class="why-item-text">
+              <h4>Técnicos Certificados</h4>
+              <p>Personal capacitado y certificado en las marcas que instalamos.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-dot"></div>
+            <div class="why-item-text">
+              <h4>Garantía en Instalación</h4>
+              <p>Todos nuestros trabajos incluyen garantía de instalación y materiales.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-dot"></div>
+            <div class="why-item-text">
+              <h4>Soporte Post-Venta</h4>
+              <p>Acompañamiento continuo después de cada instalación.</p>
+            </div>
+          </li>
+          <li class="why-item">
+            <div class="why-dot"></div>
+            <div class="why-item-text">
+              <h4>Presupuesto sin Cargo</h4>
+              <p>Evaluación y presupuesto gratuito para tu proyecto.</p>
+            </div>
+          </li>
+        </ul>
+      </div>
+      <div class="why-stats">
+        <div class="stat-card">
+          <div class="stat-number">+20</div>
+          <div class="stat-label">Años de Experiencia</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">+500</div>
+          <div class="stat-label">Clientes Satisfechos</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">4</div>
+          <div class="stat-label">Marcas Líderes</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-number">24/7</div>
+          <div class="stat-label">Soporte Técnico</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section id="contacto">
+    <div class="contact-grid">
+      <div class="contact-info">
+        <p class="section-label">Contacto</p>
+        <h2>Hablemos de<br>tu proyecto.</h2>
+        <p class="section-desc">Contanos qué necesitás y te enviamos un presupuesto sin cargo. Respondemos en menos de 24 horas.</p>
+        <div class="contact-channels">
+          <a href="mailto:swcomunicaciones@gmail.com" class="channel">
+            <span class="channel-icon">✉️</span>
+            <div>
+              <div class="channel-label">Email</div>
+              <div class="channel-value">swcomunicaciones@gmail.com</div>
+            </div>
+          </a>
+          <a href="https://wa.me/543364312442" class="channel">
+            <span class="channel-icon">💬</span>
+            <div>
+              <div class="channel-label">WhatsApp</div>
+              <div class="channel-value">Escribinos al WhatsApp</div>
+            </div>
+          </a>
+          <a href="https://swcomunicaciones.com.ar" class="channel">
+            <span class="channel-icon">🌐</span>
+            <div>
+              <div class="channel-label">Sitio Web</div>
+              <div class="channel-value">swcomunicaciones.com.ar</div>
+            </div>
+          </a>
+        </div>
+      </div>
+      <div class="contact-form">
+        <h3>Solicitar Presupuesto</h3>
+        <form action="mailto:swcomunicaciones@gmail.com" method="post" enctype="text/plain">
+          <div class="form-row">
+            <div class="form-group">
+              <label>Nombre</label>
+              <input type="text" name="nombre" placeholder="Tu nombre" required>
+            </div>
+            <div class="form-group">
+              <label>Teléfono</label>
+              <input type="tel" name="telefono" placeholder="Tu teléfono">
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email" placeholder="tu@email.com" required>
+          </div>
+          <div class="form-group">
+            <label>Servicio de Interés</label>
+            <select name="servicio">
+              <option value="">Seleccioná un servicio...</option>
+              <option>Telefonía VoIP · Grandstream</option>
+              <option>Cámaras de Seguridad · Dahua</option>
+              <option>Cámaras de Seguridad · Hikvision</option>
+              <option>Alarmas · DSC</option>
+              <option>Soporte Técnico</option>
+              <option>Consultoría</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Mensaje</label>
+            <textarea name="mensaje" placeholder="Contanos sobre tu proyecto o consulta..."></textarea>
+          </div>
+          <button type="submit" class="btn-submit">Enviar Consulta →</button>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-logo">SW<span>.</span>COMUNICACIONES</div>
+    <p>© 2025 SW Comunicaciones · Todos los derechos reservados.</p>
+    <p style="color: var(--gray); font-size: 12px;">Seguridad · Telefonía · Videovigilancia</p>
+  </footer>
+
+  <!-- WHATSAPP FLOAT -->
+  <a href="https://wa.me/543364312442" class="whatsapp-float" title="Contactar por WhatsApp">💬</a>
 
 </body>
 </html>
